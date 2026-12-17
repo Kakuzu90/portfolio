@@ -1,0 +1,78 @@
+{
+  "name": "Clyde Arellano",
+  "role": "Backend Software Developer",
+  "url": "https://portfolio.clydesavvy.workers.dev",
+  "pitch": "I build backend systems and APIs that stay reliable, maintainable, and fast as they scale.",
+  "summary": "Backend developer with 5+ years in PHP, Laravel, and MySQL — designing REST APIs, data models, and the services behind web and mobile apps.",
+  "availability": "Open to full-time roles and freelance projects",
+  "resumeUrl": "/resume.pdf",
+  "lastUpdated": "December 2026",
+  "about": "I'm a backend-focused software developer with over five years of professional experience building and maintaining web applications using PHP and modern backend technologies. My expertise includes Laravel, CakePHP, MySQL, Redis, Docker, and RESTful API development. I enjoy designing clean architectures, solving complex business problems, and building systems that are secure, scalable, and maintainable. Currently, I work as a Backend Developer at Forty Degrees Celsius Inc. while continuously exploring AI-assisted development, automation, and modern software engineering practices.",
+  "skills": [
+    {
+      "group": "Daily",
+      "items": [
+        "PHP",
+        "Laravel",
+        "MySQL",
+        "Redis",
+        "Docker",
+        "REST API development",
+        "Git"
+      ]
+    },
+    {
+      "group": "Comfortable",
+      "items": [
+        "CakePHP",
+        "JavaScript",
+        "Vue.js",
+        "Python",
+        "AI-assisted development"
+      ]
+    },
+    {
+      "group": "Have shipped with",
+      "items": [
+        "Java",
+        "Android development",
+        "Flask",
+        "TensorFlow",
+        "MediaPipe"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "title": "Backend Developer",
+      "org": "Forty Degrees Celsius Inc.",
+      "period": "2024 — Present",
+      "detail": "Develop and maintain large-scale backend systems, implement new features, optimize existing services, troubleshoot production issues, and collaborate with cross-functional teams to deliver reliable software."
+    },
+    {
+      "title": "Software Engineer",
+      "org": "Straive",
+      "period": "Nov 2023 — Mar 2024",
+      "detail": "Developed and maintained data processing solutions using Perl and C++. Built automation scripts and transformed client data into XML for enterprise publishing workflows."
+    },
+    {
+      "title": "Freelance Backend & Software Developer",
+      "org": "Self-Employed",
+      "period": "2021 — 2024",
+      "detail": "Designed and developed custom web applications, REST APIs, database solutions, and business systems for various clients using PHP, MySQL, JavaScript, and modern development tools."
+    }
+  ],
+  "contact": {
+    "email": "clydesavvy@gmail.com",
+    "socials": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/clyde-arellano-86a330288/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/kakuzu90/"
+      }
+    ]
+  }
+}

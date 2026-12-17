@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro'
+import site from '../data/site.json'
+const github = site.contact.socials.find((s) => s.label === 'GitHub')
+---
+<section class="hero wrap" aria-labelledby="hero-title">
+  <p class="hero__eyebrow"><span class="status-dot" aria-hidden="true"></span>{site.availability}</p>
+  <h1 id="hero-title">
+    {site.name}<span class="sr-only">, </span>
+    <span class="hero__role">{site.role}</span>
+  </h1>
+  <p class="hero__pitch">{site.pitch}</p>
+  <p class="hero__summary">{site.summary}</p>
+  <div class="hero__actions">
+    <a class="btn btn--primary" href={`mailto:${site.contact.email}`}><Icon name="mail" />Email me</a>
+    <a class="btn" href={site.resumeUrl} download><Icon name="file" />Résumé (PDF)</a>
+    {github && (
+      <a class="btn" href={github.url} target="_blank" rel="me noopener noreferrer">
+        <Icon name="github" />GitHub<Icon name="external" class="external-icon" /><span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    )}
+  </div>
+</section>

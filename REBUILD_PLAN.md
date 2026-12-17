@@ -1,6 +1,6 @@
 # Portfolio rebuild plan
 
-Written 16 December 2026. Status: proposal, nothing built yet.
+Written 16 December 2026. Status: phases 0 and 3–7 built on the `rebuild` branch; phase 1 content is drafted from existing wording and awaits review.
 
 ## 1. Goal
 

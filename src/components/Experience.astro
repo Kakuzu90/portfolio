@@ -1,0 +1,20 @@
+---
+import site from '../data/site.json'
+---
+<section id="experience" class="section wrap" aria-labelledby="experience-title">
+  <div class="section-label">
+    <span class="section-label__index">03</span>
+    <h2 id="experience-title">Experience</h2>
+  </div>
+  <div class="timeline">
+    {site.experience.map((job, index) => (
+      <details open={index === 0}>
+        <summary>
+          <span class="timeline__title">{job.title}<span class="timeline__org">{job.org}</span></span>
+          <span class="timeline__period">{job.period}</span>
+        </summary>
+        <p class="timeline__detail">{job.detail}</p>
+      </details>
+    ))}
+  </div>
+</section>

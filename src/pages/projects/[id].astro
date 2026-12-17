@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import FlowDiagram from '../../components/vue/FlowDiagram.vue'
+
+export async function getStaticPaths() {
+  const featured = (await getCollection('projects', ({ data }) => data.featured))
+    .sort((a, b) => a.data.order - b.data.order)
+  return featured.map((entry, index) => ({
+    params: { id: entry.id },
+    props: {
+      entry,
+      previous: featured[index - 1] ?? null,
+      next: featured[index + 1] ?? null,
+    },
+  }))
+}
+
+const { entry, previous, next } = Astro.props
+const { Content } = await render(entry)
+const { name, role, summary, stack, flow } = entry.data
+---
+<Base title={name} description={summary} type="article">
+  <article class="case wrap" aria-labelledby="case-title">
+    <a class="case__back" href="/#projects">← All projects</a>
+    <h1 id="case-title">{name}</h1>
+    <p class="case__summary">{summary}</p>
+
+    <dl class="case__meta">
+      <div><dt>Role</dt><dd>{role}</dd></div>
+      <div>
+        <dt>Stack</dt>
+        <dd><ul class="stack">{stack.map((item) => <li>{item}</li>)}</ul></dd>
+      </div>
+    </dl>
+
+    {flow && (
+      <div class="case__flow">
+        <FlowDiagram client:visible steps={flow} label="How it works" />
+      </div>
+    )}
+
+    <div class="case-body">
+      <Content />
+    </div>
+
+    {(previous || next) && (
+      <nav class="case-nav" aria-label="More case studies">
+        {previous && (
+          <a href={`/projects/${previous.id}/`} rel="prev">
+            <span>Previous case study</span>
+            <strong>{previous.data.name}</strong>
+          </a>
+        )}
+        {next && (
+          <a class="is-next" href={`/projects/${next.id}/`} rel="next">
+            <span>Next case study</span>
+            <strong>{next.data.name}</strong>
+          </a>
+        )}
+      </nav>
+    )}
+  </article>
+</Base>

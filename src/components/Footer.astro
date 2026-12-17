@@ -1,0 +1,10 @@
+---
+import site from '../data/site.json'
+const year = new Date().getFullYear()
+---
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>© {year} {site.name}</p>
+    <p>Last updated {site.lastUpdated}</p>
+  </div>
+</footer>

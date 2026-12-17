@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content'
+import Base from '../layouts/Base.astro'
+import Hero from '../components/Hero.astro'
+import Experience from '../components/Experience.astro'
+import About from '../components/About.astro'
+import Contact from '../components/Contact.astro'
+import ProjectExplorer from '../components/vue/ProjectExplorer.vue'
+import site from '../data/site.json'
+
+const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order)
+
+const featured = entries
+  .filter((entry) => entry.data.featured)
+  .map((entry) => ({
+    id: entry.id,
+    name: entry.data.name,
+    role: entry.data.role,
+    summary: entry.data.summary,
+    stack: entry.data.stack,
+    flow: entry.data.flow,
+    href: `/projects/${entry.id}/`,
+  }))
+
+const others = entries
+  .filter((entry) => !entry.data.featured)
+  .map((entry) => ({
+    id: entry.id,
+    name: entry.data.name,
+    description: (entry.body ?? '').trim(),
+    stack: entry.data.stack,
+  }))
+---
+<Base>
+  <Hero />
+  <ProjectExplorer client:visible skills={site.skills} featured={featured} others={others} />
+  <Experience />
+  <About />
+  <Contact />
+</Base>

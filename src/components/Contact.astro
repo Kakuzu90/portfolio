@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro'
+import site from '../data/site.json'
+const icons = { GitHub: 'github', LinkedIn: 'linkedin' } as const
+---
+<section id="contact" class="section wrap" aria-labelledby="contact-title">
+  <div class="section-label">
+    <span class="section-label__index">05</span>
+    <h2 id="contact-title">Contact</h2>
+  </div>
+  <p class="contact__lead">{site.availability}. Email is the fastest way to reach me.</p>
+  <div class="contact__email">
+    <a class="contact__address" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+    <button class="btn copy-btn" type="button" hidden data-copy={site.contact.email} data-copy-status="copy-status">
+      <Icon name="copy" />Copy
+    </button>
+    <span id="copy-status" class="copy-status" role="status"></span>
+  </div>
+  <ul class="contact__links">
+    {site.contact.socials.map((social) => (
+      <li>
+        <a class="btn" href={social.url} target="_blank" rel="me noopener noreferrer">
+          {social.label in icons && <Icon name={icons[social.label as keyof typeof icons]} />}
+          {social.label}
+          <Icon name="external" class="external-icon" />
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </li>
+    ))}
+    <li><a class="btn" href={site.resumeUrl} download><Icon name="file" />Résumé (PDF)</a></li>
+  </ul>
+</section>
