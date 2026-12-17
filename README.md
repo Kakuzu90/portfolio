@@ -1,16 +1,13 @@
-# Dual-Audience Vue Portfolio
+# Clyde Arellano — portfolio
 
-A Vue 3 single-page portfolio built with Vite and Vue Router. One shared content source powers technical and client-facing presentations.
+A single-page portfolio built with Astro, with Vue for the interactive parts. Every page is pre-rendered to static HTML and served from Cloudflare Workers static assets.
 
-## Routes
+## Pages
 
-- `/` — portfolio view selector
-- `/dev` — technical portfolio
-- `/client` — client portfolio
-
-The selected view is saved in `localStorage` under `portfolio_view`. Returning to `/` opens the saved view automatically. “Choose another view” clears the preference.
-
-The interface uses the Midnight Cobalt palette with light and dark modes.
+- `/` — home: hero, skills, projects, experience, about, contact
+- `/projects/<id>/` — a case study for each featured project
+- `/404` — not-found page
+- `/dev` and `/client` (the old views) redirect to `/` via `public/_redirects`
 
 ## Development
 
@@ -19,33 +16,26 @@ npm install
 npm run dev
 ```
 
-Create and preview a production build:
+Build and preview the production site:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-The build creates `dist/dev/index.html` and `dist/client/index.html` fallbacks so direct route requests work on ordinary static hosts. Set `VITE_BASE` when deploying below a domain subpath.
+Deploy with Wrangler from this folder (it reads `wrangler.jsonc` and uploads `dist/`):
+
+```bash
+npx wrangler deploy
+```
 
 ## Content
 
-`data.json` is the single source of portfolio content.
+- `src/data/site.json` — name, role, pitch, availability, about, grouped skills, experience, contact
+- `src/content/projects/*.md` — one file per project. The front matter holds `name`, `role`, `summary`, `stack`, `featured`, `order` and an optional `flow` (the workflow diagram steps). The Markdown body is the case study for featured projects, and the short description for the others.
 
-- Top-level identity, experience, projects, skills, and contact fields drive the technical view.
-- The `client` object contains client-specific hero copy, selected project IDs, services, process steps, and technologies.
-- Project records can contain `technicalDetails`, client-facing fields, and optional screenshots.
+Skills that appear in a project's `stack` become filter buttons on the home page.
 
-Public assets live in `public`. Screenshot paths in `data.json` are relative to that directory:
+## Link previews
 
-```json
-"screenshots": [
-  {
-    "src": "images/project-dashboard.png",
-    "alt": "Project dashboard",
-    "caption": "Illustrative mockup"
-  }
-]
-```
-
-Projects without screenshots render without empty media placeholders.
+`public/og-image.png` (1200×630) is the preview image for every page. After deploying a change to it, refresh the cached preview with Facebook's Sharing Debugger.
