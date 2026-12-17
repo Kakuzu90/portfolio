@@ -2,49 +2,32 @@
 
 ## Project
 
-This repository contains Clyde Arellano's dual-audience portfolio. It is a Vue 3 single-page application built with Vite and Vue Router.
+Clyde Arellano's portfolio: one audience, one site. Astro builds static HTML; Vue 3 powers the interactive islands.
 
 ## Commands
 
 - `npm install` — install dependencies
-- `npm run dev` — start the Vite development server
-- `npm run build` — create the production build
-- `npm run preview` — preview the production build
+- `npm run dev` — start the dev server (port 4321)
+- `npm run build` — build to `dist/`
+- `npm run preview` — preview the build
 
 ## Architecture
 
-- `/` is the audience selector.
-- `/dev` is the technical portfolio.
-- `/client` is the client-facing portfolio.
-- `data.json` is the single source of portfolio content.
-- Shared UI belongs in `src/components`.
-- Route-level presentations belong in `src/views`.
-- Global responsive and theme styles belong in `style.css`.
+- `src/pages/index.astro` — home page; `src/pages/projects/[id].astro` — case studies for featured projects
+- `src/layouts/Base.astro` — shared `<head>` (title, description, canonical, Open Graph, Twitter), theme script, header, footer, quick-jump menu
+- `src/components/*.astro` — static sections (no JavaScript shipped)
+- `src/components/vue/` — `ProjectExplorer.vue` (skills + projects with the skill filter), `FlowDiagram.vue` (explorable workflow diagram), `QuickJump.vue` (⌘K / Ctrl+K menu)
+- `src/styles/tokens.css` — Midnight Cobalt tokens, light and dark; `src/styles/base.css` — all other styles
+- `src/data/site.json` and `src/content/projects/*.md` — all content
+- `wrangler.jsonc` lives in the project root; never put files in `dist/` by hand, the build empties it
 
-## Implementation Rules
+## Rules
 
-- Use Vue 3 Composition API with `<script setup>`.
-- Keep components focused and reusable; do not duplicate project data between views.
-- Preserve the `portfolio_view` localStorage contract with `dev` and `client` values.
-- Keep Midnight Cobalt as the sole color palette.
-- Direct route visits must work without passing through the selector.
-- Keep the application dependency-light; add a package only when the platform cannot reasonably provide the behavior.
-- Preserve keyboard navigation, visible focus styles, semantic HTML, accessible contrast, and `prefers-reduced-motion` support.
-- Do not fabricate project outcomes, technical claims, screenshots, or client results.
-- Treat generated project imagery as illustrative and label it accordingly.
-- Run `npm run build` after implementation changes.
-
-## Content
-
-- Keep core identity, experience, project, skill, and contact content in `data.json`.
-- Add view-specific copy as fields on the same project record.
-- Screenshot entries use `{ "src": string, "alt": string, "caption"?: string }`.
-- Projects without screenshots must render without empty media placeholders.
-
-## Design System
-
-- All design tokens live in `style.css`: Midnight Cobalt primitives, light/dark semantic colors, component aliases, typography, spacing, radius, shadows, focus, and motion.
-- The shared style direction is Minimalism & Swiss Style: aligned grids, clear typography, ruled sections, restrained panels, and visible content without scroll-reveal dependencies.
-- Use IBM Plex Sans for headings, body text, and navigation. Use JetBrains Mono for short technical metadata, stack labels, and section numbers. Font links live in `index.html` and include system fallbacks and `display=swap`.
-- The selector presents two balanced audience choices. The technical view uses a compact hierarchy, an early stack, and readable architecture and engineering details. The client view emphasizes existing problems, solutions, benefits, services, process, and contact information with comfortable spacing.
-- All UI must use the shared tokens and follow `ui-ux-pro-max`, including its applicable web accessibility, responsive layout, keyboard focus, contrast, and reduced-motion guidance. Keep both Midnight Cobalt themes consistent; use teal only where its contrast is appropriate.
+- No client/technical split, no audience selector, no client-only sections.
+- Do not fabricate project outcomes, technical claims, metrics or screenshots.
+- Keep Midnight Cobalt as the only palette. Use teal only for decoration (status dot), not text on light backgrounds.
+- Motion: colour/border/background transitions up to 150ms, opacity up to 200ms. Nothing scales, follows the cursor or reveals on scroll. The only self-playing motion is the hero request-path diagram (`RequestTrace.astro`): CSS-only, opacity/transform, plays once in under 3s and then rests (keeps it under WCAG 2.2.2's 5-second limit). No animation or transitions under `prefers-reduced-motion`.
+- Everything must be readable without JavaScript: interactive parts render a static fallback before hydration (`hydrated` flag) and controls that need JavaScript start `hidden`.
+- Keep keyboard access, visible focus, semantic HTML, screen-reader announcements for filter results, and print styles.
+- Keep dependencies light; add a package only when the platform can't reasonably do it.
+- Run `npm run build` after changes.
