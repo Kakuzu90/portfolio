@@ -1,0 +1,71 @@
+---
+// Decorative request path for the hero. Plays once (about 3s) on load, then
+// rests as a still diagram. CSS only: opacity and transform, no JavaScript.
+const nodes = [
+  { y: 24, label: 'client', detail: 'GET /projects' },
+  { y: 140, label: 'api', detail: 'Laravel' },
+  { y: 256, label: 'cache', detail: 'Redis' },
+  { y: 372, label: 'database', detail: 'MySQL' },
+]
+const box = { x: 50, width: 220, height: 52 }
+---
+<div class="trace" aria-hidden="true">
+  <svg viewBox="0 0 320 470" width="320" height="470" focusable="false">
+    <line class="trace__wire" x1="160" y1="76" x2="160" y2="372" />
+    <circle class="trace__packet" cx="160" cy="0" r="5" />
+    {nodes.map((node, index) => (
+      <g class="trace__node" style={`--i: ${index}`}>
+        <rect class="trace__box" x={box.x} y={node.y} width={box.width} height={box.height} rx="8" />
+        <rect class="trace__lit" x={box.x} y={node.y} width={box.width} height={box.height} rx="8" />
+        <text class="trace__label" x={box.x + 18} y={node.y + 31}>{node.label}</text>
+        <text class="trace__detail" x={box.x + box.width - 18} y={node.y + 31} text-anchor="end">{node.detail}</text>
+      </g>
+    ))}
+    <text class="trace__ok" x="160" y="456" text-anchor="middle">200 OK</text>
+  </svg>
+</div>
+
+<style>
+  .trace {
+    justify-content: center;
+    pointer-events: none;
+    user-select: none;
+  }
+  svg { width: 100%; max-width: 18rem; height: auto; overflow: visible; }
+
+  .trace__wire { stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 3 5; }
+  .trace__box { fill: var(--canvas); stroke: var(--line-strong); stroke-width: 1; }
+  .trace__lit { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 1.25; }
+  .trace__label { fill: var(--ink); font-family: var(--mono); font-size: 13px; }
+  .trace__detail { fill: var(--muted); font-family: var(--mono); font-size: 11px; }
+  .trace__ok { fill: var(--accent); font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; }
+  .trace__packet { fill: var(--accent); }
+
+  /* Resting state (also what reduced-motion visitors see): every step lit,
+     packet delivered, response shown. */
+  .trace__packet { opacity: 0; transform: translateY(372px); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    svg { animation: trace-in 300ms ease-out both; }
+    .trace__lit { animation: trace-light 250ms ease-out both; }
+    .trace__node:nth-of-type(1) .trace__lit { animation-delay: 250ms; }
+    .trace__node:nth-of-type(2) .trace__lit { animation-delay: 790ms; }
+    .trace__node:nth-of-type(3) .trace__lit { animation-delay: 1490ms; }
+    .trace__node:nth-of-type(4) .trace__lit { animation-delay: 2200ms; }
+    .trace__packet {
+      will-change: transform, opacity;
+      animation:
+        trace-travel 1800ms linear 400ms both,
+        trace-fade 2200ms steps(1, end) 0ms both;
+    }
+    .trace__ok { animation: trace-light 300ms ease-out 2450ms both; }
+  }
+
+  @keyframes trace-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes trace-light { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes trace-travel { from { transform: translateY(76px); } to { transform: translateY(372px); } }
+  /* Visible while travelling, gone once it reaches the database. */
+  @keyframes trace-fade { 0% { opacity: 0; } 18% { opacity: 1; } 100% { opacity: 0; } }
+
+  @media print { .trace { display: none; } }
+</style>

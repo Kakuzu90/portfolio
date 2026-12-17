@@ -26,7 +26,7 @@ Clyde Arellano's portfolio: one audience, one site. Astro builds static HTML; Vu
 - No client/technical split, no audience selector, no client-only sections.
 - Do not fabricate project outcomes, technical claims, metrics or screenshots.
 - Keep Midnight Cobalt as the only palette. Use teal only for decoration (status dot), not text on light backgrounds.
-- Motion: colour/border/background transitions up to 150ms, opacity up to 200ms. Nothing moves, scales, follows the cursor, reveals on scroll or plays on its own. No transitions under `prefers-reduced-motion`.
+- Motion: colour/border/background transitions up to 150ms, opacity up to 200ms. Nothing scales, follows the cursor or reveals on scroll. The only self-playing motion is the hero request-path diagram (`RequestTrace.astro`): CSS-only, opacity/transform, plays once in under 3s and then rests (keeps it under WCAG 2.2.2's 5-second limit). No animation or transitions under `prefers-reduced-motion`.
 - Everything must be readable without JavaScript: interactive parts render a static fallback before hydration (`hydrated` flag) and controls that need JavaScript start `hidden`.
 - Keep keyboard access, visible focus, semantic HTML, screen-reader announcements for filter results, and print styles.
 - Keep dependencies light; add a package only when the platform can't reasonably do it.

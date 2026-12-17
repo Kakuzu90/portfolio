@@ -196,7 +196,19 @@ html.dark-theme .theme-icon--dark { display: block; }
 .section-intro { color: var(--muted); max-width: var(--reading); margin: calc(var(--space-6) * -1) 0 var(--space-8); }
 
 /* Hero */
-.hero { padding-block: var(--space-20) var(--space-16); }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-8);
+  padding-block: var(--space-20) var(--space-16);
+}
+.hero__content { min-width: 0; }
+.hero .trace { display: none; }
+@media (min-width: 56rem) {
+  .hero { grid-template-columns: minmax(0, 1fr) 16rem; gap: var(--space-12); }
+  .hero .trace { display: flex; }
+}
 .hero__eyebrow {
   display: inline-flex;
   align-items: center;
